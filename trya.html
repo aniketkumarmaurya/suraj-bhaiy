@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Section with GSAP</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+   
+
+    .contact-section {
+      padding: 80px 20px;
+      text-align: center;
+      
+      position: relative;
+    }
+
+    .contact-section::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 0;
+    }
+
+    .contact-section * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-header h2 {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .contact-header p {
+      font-size: 1.1rem;
+      color: #ccc;
+      margin-bottom: 50px;
+    }
+
+    .contact-options {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .contact-card {
+      background: white;
+      color: black;
+      padding: 40px 30px;
+      border-radius: 16px;
+      width: 280px;
+      transition: transform 0.3s ease;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    .contact-card:hover {
+      transform: translateY(-10px);
+    }
+
+  
+
+
+    .icon-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: white;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-card:nth-child(1) .icon-circle {
+  background-color: #25D366; /* WhatsApp Green */
+}
+.contact-card:nth-child(2) .icon-circle {
+  background-color: #0A66C2; /* Phone Blue (LinkedIn blue or standard call) */
+}
+.contact-card:nth-child(3) .icon-circle {
+  background-color: #D44638; /* Gmail Red */
+}
+
+.icon-circle i {
+  color: white;
+  font-size: 42px;
+}
+
+    .contact-btn {
+      display: inline-block;
+      margin-top: 15px;
+      background-color: #007bff;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .contact-btn:hover {
+      background-color: #0056b3;
+    }
+
+    @media (max-width: 768px) {
+      .contact-options {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .contact-card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="contact-header">
+      <h2>Have Any Questions? We'd Love To Hear From You!</h2>
+      <p>Our Working Hours Is From Monday To Friday (10 Am - 5 Pm).</p>
+    </div>
+
+    <div class="contact-options">
+      <!-- WhatsApp -->
+      <div class="contact-card">
+        <div class="icon-circle">
+          <i class="fab fa-whatsapp"></i>
+        </div>
+        <a href="https://wa.link/rnfopf" class="contact-btn">Message Now</a>
+      </div>
+
+      <!-- Call -->
+      <div class="contact-card">
+        <div class="icon-circle">
+          <i class="fas fa-phone-alt"></i>
+        </div>
+        <a href="#" class="contact-btn">Call Now</a>
+      </div>
+
+      <!-- Mail -->
+      <div class="contact-card">
+        <div class="icon-circle">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <a href="#" class="contact-btn">Mail Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- GSAP Animation -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Animate each contact card individually
+    document.querySelectorAll(".contact-card").forEach((item, index) => {
+      gsap.from(item, {
+        scrollTrigger: {
+          trigger: item,
+          start: "top 85%",
+          toggleActions: "restart none none reset",
+          markers: false
+        },
+        opacity: 0,
+        y: 60,
+        scale: 0.9,
+        duration: 1,
+        ease: "power3.out",
+        delay: index * 0.03
+      });
+    });
+  </script>
+</body>
+</html>

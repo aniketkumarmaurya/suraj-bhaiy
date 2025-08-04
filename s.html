@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ Section</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      padding: 50px 20px;
+    }
+
+    .faq-section {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .faq-box {
+      background: #f4f4f4;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .faq-question {
+      font-size: 18px;
+      font-weight: 600;
+      color: #222;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-question span {
+      font-size: 24px;
+      color: #007bff;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+      font-size: 15px;
+      color: #333;
+      margin-top: 10px;
+    }
+
+    .faq-box.active .faq-answer {
+      max-height: 500px;
+      opacity: 1;
+    }
+
+    .faq-box.active .faq-question span {
+      transform: rotate(45deg);
+    }
+
+    @media (max-width: 600px) {
+      .faq-question {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="faq-section" id="faq">
+  <div class="faq-box">
+    <div class="faq-question">How Much Time Will You Take To Deliver My Shopify Store? <span>+</span></div>
+    <div class="faq-answer">We usually deliver your store within 24–48 hours after receiving all details.</div>
+  </div>
+  <div class="faq-box">
+    <div class="faq-question">How Will I Get Access To My Store? <span>+</span></div>
+    <div class="faq-answer">You’ll receive an email invite and admin access once the store is ready.</div>
+  </div>
+  <div class="faq-box">
+    <div class="faq-question">What Will Be The Product Category In My Store? <span>+</span></div>
+    <div class="faq-answer">We offer categories like fashion, gadgets, home decor, and more — based on trends.</div>
+  </div>
+  <!-- Add more questions similarly -->
+</section>
+
+<!-- GSAP CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+  // GSAP Animation
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('.faq-box').forEach((box, i) => {
+    gsap.from(box, {
+      opacity: 0,
+      y: 50,
+      duration: 0.6,
+      delay: i * 0.1,
+      scrollTrigger: {
+        trigger: box,
+        start: 'top 90%',
+        toggleActions: 'play none none reset',
+        once: false
+      }
+    });
+  });
+
+  // FAQ Toggle
+  document.querySelectorAll('.faq-question').forEach(question => {
+    question.addEventListener('click', () => {
+      const box = question.parentElement;
+      box.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>
